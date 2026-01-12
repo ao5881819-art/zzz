@@ -1,0 +1,52 @@
+{
+  "name": "beauty-academy",
+  "version": "1.0.0",
+  "description": "Beauty Academy - منصة تعليمية أونلاين لتعليم فن صناعة مستحضرات التجميل",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve . -p 8000",
+    "dev": "npx live-server --port=8000 --open=/index.html",
+    "build": "echo 'Build process not configured yet'",
+    "test": "echo 'Tests not configured yet'",
+    "lint": "echo 'Linting not configured yet'",
+    "validate": "html-validate index.html"
+  },
+  "keywords": [
+    "beauty",
+    "academy",
+    "cosmetics",
+    "makeup",
+    "skincare",
+    "education",
+    "arabic",
+    "rtl",
+    "responsive",
+    "pwa"
+  ],
+  "author": "Beauty Academy Team",
+  "license": "All Rights Reserved",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "serve": "^14.2.1",
+    "html-validate": "^8.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/beautyacademy/website.git"
+  },
+  "bugs": {
+    "url": "https://github.com/beautyacademy/website/issues"
+  },
+  "homepage": "https://beautyacademy.sa",
+  "engines": {
+    "node": ">=14.0.0",
+    "python": ">=3.7.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie <= 11"
+  ]
+}

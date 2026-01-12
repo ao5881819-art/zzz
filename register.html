@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="سجل الآن في دورة مستحضرات التجميل الطبيعية - تعلم فن صناعة المنتجات التجميلية الطبيعية 100%">
+    <meta name="keywords" content="تسجيل, مستحضرات تجميل طبيعية, منتجات طبيعية, أكاديمية الجمال الطبيعي">
+    <meta name="author" content="Beauty Academy">
+    <meta property="og:title" content="التسجيل في مستحضرات التجميل الطبيعية - Beauty Academy">
+    <meta property="og:description" content="سجل الآن في دورة المستحضرات التجميلية الطبيعية وابدأ رحلتك في عالم التجميل الطبيعي">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#8e44ad">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Beauty Academy">
+    <title>التسجيل في دورة مستحضرات التجميل الطبيعية - Beauty Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .registration-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #8e44ad 0%, #c0392b 100%);
+            padding: 100px 20px 50px;
+        }
+        
+        .registration-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .registration-header {
+            background: linear-gradient(135deg, #8e44ad 0%, #c0392b 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .registration-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .registration-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .registration-body {
+            padding: 40px;
+        }
+        
+        .registration-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .form-group input,
+        .form-group select {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group select:focus {
+            outline: none;
+            border-color: #8e44ad;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #8e44ad;
+        }
+        
+        .submit-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #8e44ad 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(142, 68, 173, 0.4);
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .back-link a {
+            color: #8e44ad;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .back-link a:hover {
+            color: #c0392b;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+            display: none;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .registration-page {
+                padding: 80px 15px 30px;
+            }
+            
+            .registration-header {
+                padding: 30px 20px;
+            }
+            
+            .registration-header h1 {
+                font-size: 2rem;
+            }
+            
+            .registration-body {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="registration-page">
+        <div class="registration-container">
+            <div class="registration-header">
+                <h1>التسجيل في دورة مستحضرات التجميل الطبيعية</h1>
+                <p>انضم إلى أكاديميتنا وابدأ رحلتك في عالم التجميل الطبيعي</p>
+            </div>
+            
+            <div class="registration-body">
+                <div class="error-message" id="errorMessage"></div>
+                <div class="success-message" id="successMessage"></div>
+                
+                <form class="registration-form" id="courseRegistrationForm">
+                    <div class="form-group">
+                        <label for="fullName">الاسم الكامل *</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف *</label>
+                        <input type="tel" id="phone" name="phone" placeholder="01xxxxxxxxx" pattern="01[0-9]{9}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="governorate">المحافظة *</label>
+                        <input type="text" id="governorate" name="governorate" placeholder="اكتب اسم المحافظة" required>
+                    </div>
+                    
+                    <div class="submit-section">
+                        <button type="submit" class="btn-submit">
+                            الانتقال للدفع
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="back-link">
+                    <a href="index.html">العودة إلى الصفحة الرئيسية</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeForm();
+        });
+        
+        // Initialize form
+        function initializeForm() {
+            const form = document.getElementById('courseRegistrationForm');
+            form.addEventListener('submit', handleRegistration);
+            
+            // Clear messages on input
+            const allInputs = document.querySelectorAll('input');
+            allInputs.forEach(input => {
+                input.addEventListener('input', hideMessages);
+                input.addEventListener('change', hideMessages);
+            });
+        }
+        
+        // Handle registration
+        function handleRegistration(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const userData = {
+                fullName: formData.get('fullName').trim(),
+                email: formData.get('email').trim(),
+                phone: formData.get('phone').trim(),
+                governorate: formData.get('governorate')
+            };
+            
+            // Validation
+            if (!userData.fullName || !userData.email || !userData.phone || !userData.governorate) {
+                showError('يرجى إدخال جميع الحقول المطلوبة');
+                return;
+            }
+            
+            if (!userData.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+                showError('يرجى إدخال بريد إلكتروني صحيح');
+                return;
+            }
+            
+            if (!userData.phone.match(/^01[0-9]{9}$/)) {
+                showError('يرجى إدخال رقم هاتف صحيح (يبدأ ب 01 ويتكون من 11 رقم)');
+                return;
+            }
+            
+            // Proceed to payment
+            const paymentUrl = `payment.html?course=natural&price=270&fullName=${encodeURIComponent(userData.fullName)}&email=${encodeURIComponent(userData.email)}&phone=${encodeURIComponent(userData.phone)}&governorate=${encodeURIComponent(userData.governorate)}`;
+            window.location.href = paymentUrl;
+        }
+        
+        // Message functions
+        function showError(message) {
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            successMessage.style.display = 'none';
+        }
+        
+        function showSuccess(message) {
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            successMessage.textContent = message;
+            successMessage.style.display = 'block';
+            errorMessage.style.display = 'none';
+        }
+        
+        function hideMessages() {
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

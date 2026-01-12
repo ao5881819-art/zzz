@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="صفحة الدفع - Beauty Academy">
+    <meta name="keywords" content="دفع, تسديد, بطاقة ائتمان, فوري, محفظة إلكترونية">
+    <meta name="author" content="Beauty Academy">
+    <meta property="og:title" content="صفحة الدفع - Beauty Academy">
+    <meta property="og:description" content="أكمل عملية الدفع لتأكيد تسجيلك في الدورة">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#8e44ad">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Beauty Academy">
+    <title>صفحة الدفع - Beauty Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Add Tesseract.js for OCR -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+    <style>
+        .payment-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #8e44ad 0%, #c0392b 100%);
+            padding: 100px 20px 50px;
+        }
+        
+        .payment-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .payment-header {
+            background: linear-gradient(135deg, #8e44ad 0%, #c0392b 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .payment-header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .payment-header p {
+            opacity: 0.9;
+        }
+        
+        .payment-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+        
+        .order-summary {
+            background: #f8f9fa;
+            padding: 40px;
+            border-left: 1px solid #e0e0e0;
+        }
+        
+        .payment-form-section {
+            padding: 40px;
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .course-info {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .course-info h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .course-info .course-details {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .price-breakdown {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #666;
+        }
+        
+        .price-row.total {
+            border-top: 2px solid #e0e0e0;
+            padding-top: 10px;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #333;
+            font-size: 1.2rem;
+        }
+        
+        .card-form {
+            display: none;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .card-form.active {
+            display: block;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .form-group input {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #8e44ad;
+        }
+        
+        .security-badges {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .security-badge {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .btn-pay {
+            width: 100%;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .btn-pay:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(40, 167, 69, 0.4);
+        }
+        
+        .btn-pay:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .back-link a {
+            color: #8e44ad;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .back-link a:hover {
+            color: #c0392b;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+            display: none;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+            display: none;
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+        
+        .loading-overlay.active {
+            display: flex;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #8e44ad;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .payment-page {
+                padding: 80px 15px 30px;
+            }
+            
+            .payment-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-summary {
+                border-left: none;
+                border-bottom: 1px solid #e0e0e0;
+            }
+            
+            .payment-header {
+                padding: 20px;
+            }
+            
+            .payment-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .payment-form-section,
+            .order-summary {
+                padding: 30px 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-page">
+        <div class="payment-container">
+            <div class="payment-header">
+                <h1>إتمام عملية الدفع</h1>
+                <p>أكمل عملية الدفع لتأكيد تسجيلك في الدورة</p>
+            </div>
+            
+            <div class="payment-body">
+                <div class="payment-form-section">
+                    <div class="error-message" id="errorMessage"></div>
+                    <div class="success-message" id="successMessage"></div>
+                    
+                    <h2 class="section-title">معلومات الدفع</h2>
+                    
+                    <!-- Wallet Form (Default and Only Payment Method) -->
+                    <div class="card-form active" id="walletForm">
+                        <h3 class="section-title">معلومات المحفظة</h3>
+                        
+                        <div class="form-group">
+                            <label for="walletNumber">رقم المحفظة للدفع *</label>
+                            <input type="text" id="walletNumber" value="01107201149" readonly>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="senderNumber">رقم المحفظة المحول منها *</label>
+                            <input type="text" id="senderNumber" placeholder="أدخل رقم المحفظة التي تم التحويل منها">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="walletProvider">مزود الخدمة *</label>
+                            <select id="walletProvider">
+                                <option value="">اختر مزود الخدمة</option>
+                                <option value="vodafone">فودافون كاش</option>
+                                <option value="orange">أورانج كاش</option>
+                                <option value="etisalat">اتصالات كاش</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="receiptImage">صورة إيصال التحويل *</label>
+                            <input type="file" id="receiptImage" accept="image/*" required>
+                            <small style="color: #666; font-size: 0.8rem; margin-top: 5px; display: block;">
+                                يرجى رفع صورة إيصال التحويل الأصلي والواضح
+                            </small>
+                            <div id="imagePreview" style="margin-top: 10px; display: none;">
+                                <img id="previewImg" style="max-width: 100%; max-height: 200px; border-radius: 8px; border: 1px solid #ddd;">
+                                <p style="margin: 5px 0; color: #666; font-size: 0.9rem;">تم تحميل الصورة بنجاح</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="security-badges">
+                        <div class="security-badge">
+                            <i class="fas fa-lock"></i> آمن ومشفر
+                        </div>
+                        <div class="security-badge">
+                            <i class="fas fa-shield-alt"></i> حماية البيانات
+                        </div>
+                        <div class="security-badge">
+                            <i class="fas fa-certificate"></i> معتمد عالمياً
+                        </div>
+                    </div>
+                    
+                    <button class="btn-pay" id="payBtn">
+                        ادفع الآن بالمحفظة
+                    </button>
+                    
+                    <div class="back-link">
+                        <a href="register.html">العودة إلى التسجيل</a>
+                    </div>
+                </div>
+                
+                <div class="order-summary">
+                    <h2 class="section-title">ملخص الطلب</h2>
+                    
+                    <div class="course-info" id="courseInfo">
+                        <h3>جاري التحميل...</h3>
+                        <div class="course-details">سيتم عرض تفاصيل الدورة هنا</div>
+                    </div>
+                    
+                    <div class="price-breakdown">
+                        <div class="price-row">
+                            <span>سعر الدورة</span>
+                            <span id="coursePrice">0 جنية مصري</span>
+                        </div>
+                        <div class="price-row">
+                            <span>رسوم الخدمة</span>
+                            <span>0 جنية مصري</span>
+                        </div>
+                        <div class="price-row">
+                            <span>الضريبة</span>
+                            <span>0 جنية مصري</span>
+                        </div>
+                        <div class="price-row">
+                            <span>الخصم (إن وجد)</span>
+                            <span id="discount">0 جنية مصري</span>
+                        </div>
+                        <div class="price-row total">
+                            <span>الإجمالي</span>
+                            <span id="totalPrice">0 جنية مصري</span>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #e8f5e8; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                        <h4 style="color: #155724; margin-bottom: 10px;">
+                            <i class="fas fa-check-circle"></i> ضمان الرضا
+                        </h4>
+                        <p style="color: #155724; margin: 0; font-size: 0.9rem;">
+                            استرداد كامل للمبلغ خلال 7 أيام إذا لم تكن راضياً عن الدورة
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+    
+    <script>
+        // Get URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const course = urlParams.get('course');
+        const price = urlParams.get('price');
+        const firstName = urlParams.get('firstName');
+        const lastName = urlParams.get('lastName');
+        const email = urlParams.get('email');
+        const phone = urlParams.get('phone');
+        
+        // Course information
+        const courseInfo = {
+            'natural': {
+                name: 'مستحضرات التجميل الطبيعية',
+                description: 'تعلم صناعة المنتجات التجميلية من مكونات طبيعية 100%',
+                level: 'مبتدئ'
+            },
+            'makeup': {
+                name: 'ماكياج احترافي',
+                description: 'تعلّم فن المكياج الاحترافي وتقنيات المكياج الحديثة',
+                level: 'متوسط'
+            },
+            'skincare': {
+                name: 'العناية بالبشرة',
+                description: 'دورة متخصصة في العناية بالبشرة ومعالجة المشاكل الجلدية',
+                level: 'متقدم'
+            }
+        };
+        
+        // Display course information
+        function displayCourseInfo() {
+            if (course && courseInfo[course]) {
+                const info = courseInfo[course];
+                document.getElementById('courseInfo').innerHTML = `
+                    <h3>${info.name}</h3>
+                    <div class="course-details">
+                        <p>${info.description}</p>
+                        <p><strong>المستوى:</strong> ${info.level}</p>
+                    </div>
+                `;
+                
+                const coursePrice = parseInt(price) || 0;
+                document.getElementById('coursePrice').textContent = `${coursePrice} جنية مصري`;
+                document.getElementById('totalPrice').textContent = `${coursePrice} جنية مصري`;
+            }
+        }
+        
+        // Payment form is always active (wallet is the only method)
+        const walletForm = document.getElementById('walletForm');
+        const payBtn = document.getElementById('payBtn');
+        
+        // Set default payment method
+        let selectedPaymentMethod = 'wallet';
+        
+        // Form validation
+        function validatePayment() {
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+            
+            // Payment method is always selected (wallet)
+            if (selectedPaymentMethod === 'wallet') {
+                const walletNumber = document.getElementById('walletNumber').value;
+                const senderNumber = document.getElementById('senderNumber').value;
+                const walletProvider = document.getElementById('walletProvider').value;
+                const receiptImage = document.getElementById('receiptImage').files[0];
+                
+                if (!walletProvider) {
+                    errorMessage.textContent = 'يرجى اختيار مزود الخدمة';
+                    errorMessage.style.display = 'block';
+                    return false;
+                }
+                
+                if (!senderNumber || senderNumber.length < 11) {
+                    errorMessage.textContent = 'يرجى إدخال رقم المحفظة المحول منها صحيح';
+                    errorMessage.style.display = 'block';
+                    return false;
+                }
+                
+                if (!receiptImage) {
+                    errorMessage.textContent = 'يرجى رفع صورة إيصال التحويل';
+                    errorMessage.style.display = 'block';
+                    return false;
+                }
+                
+                // Validate image type
+                if (!receiptImage.type.startsWith('image/')) {
+                    errorMessage.textContent = 'يرجى رفع صورة صحيحة (jpg, png, etc.)';
+                    errorMessage.style.display = 'block';
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+        
+        // Function to check if image contains required number using OCR
+        async function checkImageForNumber(imageFile) {
+            try {
+                // Show progress message
+                const errorMessage = document.getElementById('errorMessage');
+                errorMessage.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري قراءة صورة الإيصال والتحقق من الرقم...';
+                errorMessage.style.display = 'block';
+                
+                // Use Tesseract.js to perform OCR on the image
+                const result = await Tesseract.recognize(
+                    imageFile,
+                    'ara+eng', // Arabic and English language support
+                    {
+                        logger: m => {
+                            // Optional: show progress
+                            if (m.status === 'recognizing text') {
+                                const progress = Math.round(m.progress * 100);
+                                errorMessage.innerHTML = `<i class="fas fa-spinner fa-spin"></i> جاري قراءة الصورة... ${progress}%`;
+                            }
+                        }
+                    }
+                );
+                
+                // Get the recognized text
+                const recognizedText = result.data.text;
+                console.log('Recognized Text:', recognizedText);
+                
+                // Clean the text and search for the target number
+                const targetNumber = '01107201149';
+                const cleanedText = recognizedText.replace(/\s/g, ''); // Remove all spaces
+                
+                // Search for the target number in various formats
+                const foundPatterns = [
+                    targetNumber,
+                    targetNumber.replace(/^01/, '١١'), // Arabic numerals variant
+                    targetNumber.split('').map(digit => {
+                        // Convert to Arabic numerals
+                        const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+                        return arabicDigits[parseInt(digit)] || digit;
+                    }).join(''),
+                    // Also check with spaces or separators
+                    targetNumber.replace(/(\d{4})(\d{4})(\d{3})/, '$1 $2 $3'),
+                    targetNumber.replace(/(\d{4})(\d{4})(\d{3})/, '$1-$2-$3'),
+                ];
+                
+                // Check if any pattern is found
+                let hasValidNumber = false;
+                for (const pattern of foundPatterns) {
+                    if (cleanedText.includes(pattern.replace(/\s/g, '')) || 
+                        recognizedText.includes(pattern)) {
+                        hasValidNumber = true;
+                        break;
+                    }
+                }
+                
+                // Also try to find the number using regex patterns
+                if (!hasValidNumber) {
+                    const regexPatterns = [
+                        /01[0-9]{9}/g, // Egyptian mobile numbers
+                        /٠١[٠-٩]{٩}/g, // Arabic numerals
+                        /01\s*[0-9]\s*[0-9]\s*[0-9]\s*[0-9]\s*[0-9]\s*[0-9]\s*[0-9]\s*[0-9]\s*[0-9]/g,
+                    ];
+                    
+                    for (const regex of regexPatterns) {
+                        const matches = recognizedText.match(regex);
+                        if (matches) {
+                            for (const match of matches) {
+                                const cleanMatch = match.replace(/\s/g, '');
+                                if (cleanMatch === targetNumber || cleanMatch.includes(targetNumber)) {
+                                    hasValidNumber = true;
+                                    break;
+                                }
+                            }
+                        }
+                        if (hasValidNumber) break;
+                    }
+                }
+                
+                // Hide progress message
+                errorMessage.style.display = 'none';
+                
+                console.log('Target Number Found:', hasValidNumber);
+                console.log('Recognized Text:', recognizedText);
+                
+                return hasValidNumber;
+                
+            } catch (error) {
+                console.error('OCR Error:', error);
+                const errorMessage = document.getElementById('errorMessage');
+                errorMessage.textContent = 'حدث خطأ أثناء قراءة الصورة. يرجى التأكد من وضوح الصورة والمحاولة مرة أخرى.';
+                errorMessage.style.display = 'block';
+                return false;
+            }
+        }
+        
+        // Image preview
+        document.getElementById('receiptImage').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const preview = document.getElementById('imagePreview');
+            const previewImg = document.getElementById('previewImg');
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImg.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.style.display = 'none';
+            }
+        });
+        
+        // Payment processing
+        payBtn.addEventListener('click', async function() {
+            if (!validatePayment()) {
+                return;
+            }
+            
+            // Show loading
+            document.getElementById('loadingOverlay').classList.add('active');
+            
+            // Get form data
+            const walletNumber = document.getElementById('walletNumber').value;
+            const senderNumber = document.getElementById('senderNumber').value;
+            const walletProvider = document.getElementById('walletProvider').value;
+            const receiptImage = document.getElementById('receiptImage').files[0];
+            
+            console.log('Payment Data:', {
+                course: course,
+                price: price,
+                walletNumber: walletNumber,
+                senderNumber: senderNumber,
+                walletProvider: walletProvider,
+                firstName: firstName,
+                lastName: lastName,
+                email: email,
+                phone: phone
+            });
+            
+            // Check image for required number
+            try {
+                const hasValidNumber = await checkImageForNumber(receiptImage);
+                
+                if (!hasValidNumber) {
+                    document.getElementById('loadingOverlay').classList.remove('active');
+                    const errorMessage = document.getElementById('errorMessage');
+                    errorMessage.textContent = 'صورة الإيصال لا تحتوي على الرقم المطلوب 01107201149. يرجى التأكد من صورة الإيصال والمحاولة مرة أخرى.';
+                    errorMessage.style.display = 'block';
+                    return;
+                }
+                
+                // Image validation passed, proceed with payment
+                setTimeout(() => {
+                    document.getElementById('loadingOverlay').classList.remove('active');
+                    
+                    const successMessage = document.getElementById('successMessage');
+                    successMessage.innerHTML = `
+                        <h3><i class="fas fa-check-circle"></i> تم الدفع بنجاح!</h3>
+                        <p>شكراً لك ${firstName || ''} ${lastName || ''}!</p>
+                        <p>تم تأكيد تسجيلك في دورة "${courseInfo[course]?.name || ''}" بنجاح.</p>
+                        <p>رقم المحفظة المحول منها: ${senderNumber}</p>
+                        <p>تم التحقق من صورة الإيصال بنجاح.</p>
+                        <p>سيتم إرسال تفاصيل الدورة ومعلومات الدخول إلى بريدك الإلكتروني (${email}) خلال 24 ساعة.</p>
+                        <p><strong>رقم الطلب:</strong> #${Math.floor(Math.random() * 1000000)}</p>
+                    `;
+                    successMessage.style.display = 'block';
+                    
+                    // Disable pay button
+                    payBtn.disabled = true;
+                    payBtn.textContent = 'تم الدفع بنجاح';
+                    
+                    // Scroll to top
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    
+                    // Redirect to courses page with parameters
+                    setTimeout(() => {
+                        const urlParams = new URLSearchParams(window.location.search);
+                        const course = urlParams.get('course') || 'natural';
+                        const fullName = urlParams.get('fullName') || 'طالب';
+                        const email = urlParams.get('email') || 'student@example.com';
+                        const age = urlParams.get('age') || '25';
+                        
+                        window.location.href = `courses.html?course=${course}&fullName=${encodeURIComponent(fullName)}&email=${encodeURIComponent(email)}&age=${age}`;
+                    }, 5000);
+                }, 1000);
+                
+            } catch (error) {
+                document.getElementById('loadingOverlay').classList.remove('active');
+                const errorMessage = document.getElementById('errorMessage');
+                errorMessage.textContent = 'حدث خطأ أثناء التحقق من الصورة. يرجى المحاولة مرة أخرى.';
+                errorMessage.style.display = 'block';
+                console.error('Image validation error:', error);
+            }
+        });
+        
+        // Initialize
+        displayCourseInfo();
+    </script>
+</body>
+</html>

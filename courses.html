@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="صفحة الدورات - Beauty Academy">
+    <meta name="keywords" content="دورات، فيديوهات، محاضرات، تعليم تجميل">
+    <meta name="author" content="Beauty Academy">
+    <meta property="og:title" content="الدورات - Beauty Academy">
+    <meta property="og:description" content="وصول لفيديوهات ومحاضرات الدورات المسجل فيها">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#8e44ad">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Beauty Academy">
+    <title>الدورات - Beauty Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .courses-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #8e44ad 0%, #c0392b 100%);
+            padding: 100px 20px 50px;
+        }
+        
+        .courses-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .courses-header {
+            background: linear-gradient(135deg, #8e44ad 0%, #c0392b 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .courses-header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .courses-header p {
+            opacity: 0.9;
+        }
+        
+        .courses-body {
+            padding: 40px;
+        }
+        
+        .welcome-message {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            border-left: 4px solid #8e44ad;
+        }
+        
+        .welcome-message h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .welcome-message p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .course-access {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .course-access:hover {
+            border-color: #8e44ad;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(142, 68, 173, 0.2);
+        }
+        
+        .course-access-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .course-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #8e44ad 0%, #c0392b 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .course-title {
+            flex: 1;
+        }
+        
+        .course-title h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .course-title p {
+            color: #666;
+            margin: 0;
+        }
+        
+        .course-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-completed {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .course-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .course-link {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #333;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .course-link:hover {
+            background: linear-gradient(135deg, rgba(142, 68, 173, 0.1) 0%, rgba(192, 57, 43, 0.1) 100%);
+            border-color: #8e44ad;
+            transform: translateY(-2px);
+        }
+        
+        .course-link.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+            position: relative;
+        }
+        
+        .course-link.locked::after {
+            content: '🔒';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            background: #ff6b6b;
+            color: white;
+            font-size: 0.8rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+        
+        .course-link.locked .lock-status {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #ff6b6b;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 4px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        
+        .course-link.featured {
+            border: 2px solid #8e44ad;
+            background: linear-gradient(135deg, rgba(142, 68, 173, 0.05) 0%, rgba(192, 57, 43, 0.05) 100%);
+        }
+        
+        .course-link.featured::before {
+            content: '⭐';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #ffd700;
+            color: #333;
+            font-size: 0.8rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+        
+        .course-link i {
+            font-size: 2rem;
+            color: #8e44ad;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .course-link h4 {
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .course-link p {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        
+        .course-link .lock-status {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #ff6b6b;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        
+        .progress-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #8e44ad 0%, #c0392b 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .progress-text {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .back-link a {
+            color: #8e44ad;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-link a:hover {
+            color: #c0392b;
+        }
+        
+        .no-courses {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        
+        .no-courses i {
+            font-size: 4rem;
+            color: #8e44ad;
+            margin-bottom: 20px;
+        }
+        
+        .no-courses h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .courses-page {
+                padding: 80px 15px 30px;
+            }
+            
+            .courses-header {
+                padding: 20px;
+            }
+            
+            .courses-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .courses-body {
+                padding: 30px 20px;
+            }
+            
+            .course-links {
+                grid-template-columns: 1fr;
+            }
+            
+            .course-access-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="courses-page">
+        <div class="courses-container">
+            <div class="courses-header">
+                <h1>دوراتي</h1>
+                <p>وصول لفيديوهات ومحاضرات الدورات المسجل فيها</p>
+            </div>
+            
+            <div class="courses-body">
+                <div class="welcome-message">
+                    <h2>مرحباً بك في أكاديمية الجمال!</h2>
+                    <p>يمكنك الآن الوصول إلى جميع محاضرات وفيديوهات الدورات التي سجلت فيها. اختر الدورة لبدء التعلم.</p>
+                    <div style="margin-top: 20px; padding: 15px; background: #f0f8ff; border-radius: 10px; text-align: center;">
+                        <h3 style="color: #8e44ad; margin-bottom: 10px;">📚 إحصائيات الدورة</h3>
+                        <p style="font-size: 1.1rem; color: #333; margin: 5px 0;">
+                            <strong>عدد الفيديوهات:</strong> <span style="color: #c0392b;">56 فيديو</span>
+                        </p>
+                        <p style="font-size: 1.1rem; color: #333; margin: 5px 0;">
+                            <strong>المدة الإجمالية:</strong> <span style="color: #c0392b;">24 ساعة و 20 دقيقة</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <div id="coursesList">
+                    <!-- Courses will be dynamically loaded here -->
+                </div>
+                
+                <div class="back-link">
+                    <a href="index.html">
+                        <i class="fas fa-arrow-right"></i>
+                        العودة إلى الصفحة الرئيسية
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Get URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const course = urlParams.get('course') || 'natural';
+        const fullName = urlParams.get('fullName') || 'طالب';
+        const email = urlParams.get('email') || 'student@example.com';
+        const age = urlParams.get('age') || '25';
+        
+        // Course information with video links
+        const courseData = {
+            'natural': {
+                name: 'مستحضرات التجميل الطبيعية',
+                description: 'تعلم صناعة المنتجات التجميلية من مكونات طبيعية 100%',
+                icon: 'fa-leaf',
+                status: 'active',
+                progress: 25,
+                videos: [
+                    { title: 'قائمة الادوات المستخدمة في تصنيع مستحضرات التجميل', duration: '15:30', url: 'https://youtu.be/5SYc03-0sJE?si=4zpZvDwiLkf_yulx', featured: true, locked: false },
+                    { title: 'ازاي ابدا مشروع مستحضرات تجميل في 2026', duration: '22:45', url: 'https://youtu.be/tDPrf7k5tuI?si=D_oUYzuhpdY6-JIs', featured: true, locked: false },
+                    { title: 'تجربتي في صناعة صابونة الذهب الشهيرة', duration: '25:10', url: 'https://youtu.be/1IKQKRvD_Zw?si=9xR8h8kwa6uxD3_a', featured: true, locked: false },
+                    { title: 'مقشر النيلة المغربية السحري في المنزل', duration: '20:15', url: 'https://youtu.be/f-efqG9fFTs?si=WpiS2uYUexPvICcF', featured: true, locked: false },
+                    { title: 'تجربتي في عمل تونر للبشرة', duration: '23:30', url: 'https://youtu.be/sbvPGV3ziZQ?si=Xz_Qy1_86Qdr9Rag', locked: false },
+                    { title: 'أول كريم عملته للهالات السوداء و شد الجلد', duration: '19:45', url: 'https://youtu.be/DHgRgxFwTpU?si=j2n_ed_y3aKv7UEC', locked: false },
+                    { title: 'أقوى زيت طبيعي لعلاج الصلع وتساقط الشعر', duration: '17:20', url: 'https://youtu.be/V_5iIVgIHyM?si=626DyzpLuh4YMIbq', locked: false },
+                    { title: 'أقوي سيرم لتكثيف الشعر و علاج التساقط', duration: '16:30', url: 'https://youtu.be/qdDcxwZfbMQ?si=R8hN9P__L_R_TDsN', locked: false },
+                    { title: 'أفضل سيرم لتسريح الشعر و فك التشابك', duration: '18:45', url: 'https://youtu.be/fL1O1USJmNg?si=smcgpQqY5lRaktln', locked: false },
+                    { title: 'سيرم الارجان للشعر😍 | طريقة عمل افضل سيرم لشعر سهل التسريح بدون هيشان', duration: '22:10', url: 'https://youtu.be/fmdAfX_QWcQ?si=ZI8L82rGYEsssXq2', locked: false },
+                    { title: 'طريقة عمل زيت الحنة لانبات الفراغات و تكثيف الشعر و تطويل الشعر و منع الشيب المبكر', duration: '25:30', url: 'https://youtu.be/pVN23It6MkM?si=MBTf8PY_gYYuom4v', locked: false },
+                    { title: 'جيللي تنت استيك الترند | طريقة عمل تنت jelly tint stick للون طبيعي جذاب يدوم طويلا', duration: '20:40', url: 'https://youtu.be/xf0NqwuPX_M?si=vxYSPiTA1l_9CVWi', locked: false },
+                    { title: 'طريقة عمل البلاشر الاسود الترند يتحول الي وردي بعد وضعه علي البشرة', duration: '19:20', url: 'https://youtu.be/uBhtSSM5mYI?si=S0KyaZAhhIFsh4bv', locked: false },
+                    { title: 'طريقة عمل بلاشر ستيك طبيعي ١٠٠% ( تنت طبيعي للخدود و الشفايف)', duration: '23:15', url: 'https://youtu.be/pVbGgmJHbBE?si=LiEcp-s1oOI_ZXnv', locked: false },
+                    { title: 'إصنعيها بنفسك برايمر مكياج الوجه لمكياج ناعم و ثابت لاطول فترة', duration: '21:50', url: 'https://youtu.be/IlwHBLmRCTg?si=tyVMZ_kCixNerujj', locked: false },
+                    { title: 'كريم البوتكس 😍 لعلاج تجاعيد تحت العين و حول العين و تجاعيد الجبهة و خطوط الفم', duration: '24:25', url: 'https://youtu.be/1OirNHD3Dao?si=qRnay27VB6Afn2NU', locked: false },
+                    { title: 'طريقة عمل كريم الكافيين أفضل علاج الهالات السوداء تحت العين بسرعة🌿', duration: '26:40', url: 'https://youtu.be/1_dA2MS9DAg?si=OsAxD2WmCnBoGSvt', locked: false },
+                    { title: 'طريقة عمل جل بذور الكتان لتفتيح و نضارة و شد البشرة و تحت العين', duration: '28:55', url: 'https://youtu.be/EK1338t3zlg?si=4t28IhiW-WuJepxB', locked: false },
+                    { title: 'طريقة عمل كريم الخلايا الجذعية للهالات السوداء و تجاعيد حول العين', duration: '30:10', url: 'https://youtu.be/M20aXH_jjHE?si=wZ9kI2hyQJUFv5k1', locked: false },
+                    { title: 'طريقة عمل لوشن للجسم بجودة تجارية تنافس البراندات', duration: '25:30', url: 'https://youtu.be/S0Vth6x0dos?si=MOPf2oVgETfQ0Mmi', locked: false },
+                    { title: 'طريقة عمل أفضل لوشن بار لترطيب الجسم في فصل الشتاء', duration: '22:45', url: 'https://youtu.be/L5eXi_aK-3c?si=un-jXQrNPOLrhO5C', locked: false },
+                    { title: 'لوشن جوز الهند 🥰😍| طريقة عمل لوشن جوز الهند للمبتدئين', duration: '28:20', url: 'https://youtu.be/w_tzJl3PSlE?si=R1vaWnS8lBsgsYta', locked: false },
+                    { title: 'طريقة عمل لوشن الماغنسيوم لعلاج آلالام الركب و المفاصل المزمنة', duration: '26:15', url: 'https://youtu.be/SlqaV52qNBo?si=hBqOFTF7RhwKj3sx', locked: false },
+                    { title: 'طريقة عمل شيمر بودي لوشن للمبتدئين😲| Shimmer body lotion DIY', duration: '24:40', url: 'https://youtu.be/apFLWtK27BQ?si=EcXAZOO4DGp_NoWA', locked: false },
+                    { title: 'جيللي تنت استيك الترند | طريقة عمل تنت jelly tint stick للون طبيعي جذاب يدوم طويلا', duration: '27:25', url: 'https://youtu.be/xf0NqwuPX_M?si=ZKGkgAfQXffFYpuR', locked: false },
+                    { title: 'طريقة عمل البلاشر الاسود الترند يتحول الي وردي بعد وضعه علي البشرة', duration: '23:50', url: 'https://youtu.be/uBhtSSM5mYI?si=Z1cMRau_B5kjWrnV', locked: false },
+                    { title: 'طريقة عمل بلاشر ستيك طبيعي ١٠٠% ( تنت طبيعي للخدود و الشفايف)', duration: '25:10', url: 'https://youtu.be/pVbGgmJHbBE?si=-jJjfZHCTqJd9TIu', locked: false },
+                    { title: 'جل الشاي الأخضر لتفتيح و نضارة و شد البشرة و المسام الواسعة و حبوب الوجه', duration: '29:35', url: 'https://youtu.be/VGYKcGVNk4I?si=QqewzvMTga77RFzF', locked: false },
+                    { title: 'طريقة عمل جل بذور الكتان لتفتيح و نضارة و شد البشرة و تحت العين', duration: '31:20', url: 'https://youtu.be/EK1338t3zlg?si=rmaZM5gday5JOkZt', locked: false },
+                    { title: 'طريقة عمل جل الهيالورونيك اسيد سر نضارة و شباب البشرة 🥰', duration: '26:45', url: 'https://youtu.be/1AD9ESoxJfc?si=a0VjHLUd7xUEtRmF', locked: false },
+                    { title: 'طريقة عمل جل الارز الكوري سر البشرة الزجاجية', duration: '22:30', url: 'https://youtu.be/ivd2bvJxU3o?si=pLs70_sMk4ceqdU4', locked: false },
+                    { title: 'جل الصبار بالنعناع | افضل علاج حروق الشمس و احمرار البشرة', duration: '28:55', url: 'https://youtu.be/zTgippV06Ng?si=ZEPvwOGbeWYgMRXi', locked: false },
+                    { title: 'طريقة عمل جل الالوفيرا بالهياليورنيك اسيد لبشرة متألقة 😍', duration: '24:15', url: 'https://youtu.be/oYolKrtMjTk?si=5LZK5f8CRnvtcMLN', locked: false },
+                    { title: 'طريقة عمل جل الكركدية لتوريد و تفتيح و نضارة البشرة و تقشير الجلد', duration: '27:40', url: 'https://youtu.be/OjIe3LocpVg?si=eOglUIu8gD-ltuPx', locked: false },
+                    { title: 'طريقة عمل جل الذهب و الهياليورنيك أسيد لترطيب البشرة و ازالة التجاعيد', duration: '30:25', url: 'https://youtu.be/wNhQzucsiRA?si=MjDIlRu49_RHIuSj', locked: false },
+                    { title: 'طريقة عمل ماسك احماض الفواكة لتفتيح البشرة و ازالة التصبغات', duration: '25:50', url: 'https://youtu.be/3wHrN13OPZc?si=crsedsObBFsf9fbU', locked: false },
+                    { title: 'ماسك الكركم للوجه😲| ماسك الكركم جل لنضارة و تفتيح البشرة', duration: '32:10', url: 'https://youtu.be/kXXgyTrP54E?si=xpGIjFu9OByxlbRH', locked: false },
+                    { title: 'طريقة عمل زبدة السدر لترطيب و نمو الشعر 😍🥰', duration: '28:35', url: 'https://youtu.be/oLLPcLAA2OM?si=iOz7PvJ_5CRx_ZDD', locked: false },
+                    { title: 'افضل بديل للزيت بالارجان و زبدة الشيا لفك تشابك الشعر و ترطيبه', duration: '26:20', url: 'https://youtu.be/opLcgcY5NVw?si=Svbj2NHJKvF3Irnc', locked: false },
+                    { title: 'كريم إملا للشعر ❤️ |طريقة عمل كريم أملا للشعر ( تقوية و تغذية و ترطيب)', duration: '33:45', url: 'https://youtu.be/HAgtdDzzPjk?si=', locked: false },
+                    { title: 'ابدئي مشروع مستحضرات تجميل 2026 من البيت | طريقة عمل قاعدة الليب بالم للمبتدئين خطوة بخطوة', duration: '20:00', url: 'https://youtu.be/2JuySE9AHU8?si=wV0F0oXj-8XYb_Gs', locked: false },
+                    { title: 'طريقة عمل افضل ليب بالم طبيعي نباتي لنعومة و ترطيب الشفايف | Glossy lip balm DIY', duration: '20:00', url: 'https://youtu.be/MLmVi0nHr80?si=T5qg8mb5pwQHyPi1', locked: false },
+                    { title: 'ماسك الشفايف الليلي لعلاج جفاف و تشقق الشفايف في الشتاء 🥰👄| ماسك الشفايف بزبدة المانجو🥭', duration: '20:00', url: 'https://youtu.be/rsk8B-rEZ_c?si=1y6iTX3jLP-eBx3v', locked: false },
+                    { title: 'ب ٣ مكونات فقط اصنع افضل ليب بالم طبيعي ١٠٠%( آمن علي الاطفال و الحوامل) 🤰👼| مستحضرات تجميل', duration: '20:00', url: 'https://youtu.be/xfevkxz63Sk?si=9u9zBjHImWpR9y_A', locked: false },
+                    { title: 'نفخ الشفايف طبيعيا 🥰😘| طريقة عمل ليب بالم النعناع لشفاه ممتلئة بدون فيللر💋', duration: '20:00', url: 'https://youtu.be/NH-b_xRfwXQ?si=OCayCyASKrXKkpmD', locked: false },
+                    { title: 'نفخ الشفايف طبيعيا 🥰😘| طريقة عمل ليب بالم النعناع لشفاه ممتلئة بدون فيللر💋 (مكرر)', duration: '20:00', url: 'https://youtu.be/NH-b_xRfwXQ?si=mdn4o8extTqYm__w', locked: false },
+                    { title: 'ب ٣ مكونات فقط اصنع افضل ليب بالم طبيعي ١٠٠%( آمن علي الاطفال و الحوامل) 🤰👼| مستحضرات تجميل (مكرر)', duration: '20:00', url: 'https://youtu.be/xfevkxz63Sk?si=hLkizzNpRVX0hjVe', locked: false },
+                    { title: 'ماسك الشفايف الليلي لعلاج جفاف و تشقق الشفايف في الشتاء 🥰👄| ماسك الشفايف بزبدة المانجو🥭 (مكرر)', duration: '20:00', url: 'https://youtu.be/rsk8B-rEZ_c?si=BioRzuqCr1owCRqk', locked: false },
+                    { title: 'طريقة عمل افضل ليب بالم طبيعي نباتي لنعومة و ترطيب الشفايف | Glossy lip balm DIY (مكرر)', duration: '20:00', url: 'https://youtu.be/MLmVi0nHr80?si=uLDVEfawka2y77Un', locked: false },
+                    { title: 'طريقة عمل صابونة الدهب لتفتيح البشرة و نضارة البشرة', duration: '20:00', url: 'https://youtu.be/JDMS-MmuFPg?si=WTHGdn8ubn7JIrBB', locked: false },
+                    { title: 'طريقة عمل صابون اليوريا لتفتيح البشرة و علاج جلد الوزة | Urea soap DIY', duration: '20:00', url: 'https://youtu.be/UGv5JQx90II?si=JiWAwXPbLyur7tMq', locked: false },
+                    { title: 'طريقة عمل افضل صابونة تفتيح البشرة و ازالة البقع الداكنة و توحيد لون البشرة | صابونة الجلوتاثيون 🌿✨', duration: '20:00', url: 'https://youtu.be/lMih1uRd7wc?si=mSBB76skHHxn0J6x', locked: false },
+                    { title: 'طريقة عمل صابون عنقود عنب 🍇 | مشروع الصابون الطبيعي | 🧼 Grape soap DIY', duration: '20:00', url: 'https://youtu.be/N1sNyxNtQtw?si=vdkzX8CI-PUN6Ed8', locked: false },
+                    { title: 'طريقة عمل صابونة الاحماض الامينية بدون صودا كاويا للبشرة | Amino acid soap', duration: '20:00', url: 'https://youtu.be/Kx4YoagOdhY?si=T-8Sqs4a1-7Mcj1C', locked: false },
+                    { title: 'طريقة عمل صابون الورد و زبدة الشيا الطبيعي💐| كورس تصنيع مستحضرات التجميل المجاني| Roses soap DIY', duration: '20:00', url: 'https://youtu.be/5jJvHWAucYg?si=dEkveajJ1IpOG3GZ', locked: false },
+                    { title: 'طريقة عمل صابون الجلسرين الشفاف للمبتدئين', duration: '20:00', url: 'https://youtu.be/JocJiEiD2aM?si=fMHYDiEPz5s88_1m', locked: false }
+                ]
+            },
+            'makeup': {
+                name: 'ماكياج احترافي',
+                description: 'تعلّم فن المكياج الاحترافي وتقنيات المكياج الحديثة',
+                icon: 'fa-magic',
+                status: 'active',
+                progress: 40,
+                videos: [
+                    { title: 'أساسيات المكياج وأدواته', duration: '18:30', url: '#', featured: true },
+                    { title: 'تحليل أنواع البشرة وألوانها', duration: '25:15', url: '#', featured: true },
+                    { title: 'مكياج النهار اليومي', duration: '30:20', url: '#', featured: true },
+                    { title: 'مكياج السهرات والمناسبات', duration: '35:40', url: '#', featured: true },
+                    { title: 'مكياج العروس', duration: '45:30', url: '#', featured: true },
+                    { title: 'مكياج الفني والإبداعي', duration: '28:45', url: '#', featured: true },
+                    { title: 'مكياج الرجال', duration: '22:10', url: '#', featured: true },
+                    { title: 'تصوير المكياج وتقنيات الإضاءة', duration: '20:30', url: '#', featured: true }
+                ]
+            },
+            'skincare': {
+                name: 'العناية بالبشرة',
+                description: 'دورة متخصصة في العناية بالبشرة ومعالجة المشاكل الجلدية',
+                icon: 'fa-spa',
+                status: 'active',
+                progress: 60,
+                videos: [
+                    { title: 'تشريح البشرة وأنواعها', duration: '28:45', url: '#', featured: true },
+                    { title: 'مشاكل البشرة الشائعة وحلولها', duration: '32:20', url: '#', featured: true },
+                    { title: 'روتين العناية بالبشرة اليومية', duration: '25:30', url: '#', featured: true },
+                    { title: 'العناية بالبشرة الدهنية', duration: '30:15', url: '#', featured: true },
+                    { title: 'العناية بالبشرة الجافة', duration: '27:40', url: '#', featured: true },
+                    { title: 'العناية بالبشرة المختلطة', duration: '29:25', url: '#' },
+                    { title: 'علاجات حب الشباب والرؤوس السوداء', duration: '35:50', url: '#' },
+                    { title: 'مكافحات الشمس ووقاية البشرة', duration: '22:30', url: '#' }
+                ]
+            }
+        };
+        
+        // Display courses
+        function displayCourses() {
+            const coursesList = document.getElementById('coursesList');
+            
+            // Always show the natural course since we have videos for it
+            const courseInfo = courseData['natural'];
+            const statusClass = courseInfo.status === 'active' ? 'status-active' : 
+                               courseInfo.status === 'completed' ? 'status-completed' : 'status-pending';
+            const statusText = courseInfo.status === 'active' ? 'نشطة' : 
+                              courseInfo.status === 'completed' ? 'مكتملة' : 'قيد الانتظار';
+            
+            coursesList.innerHTML = `
+                <div class="course-access">
+                    <div class="course-access-header">
+                        <div class="course-icon">
+                            <i class="fas ${courseInfo.icon}"></i>
+                        </div>
+                        <div class="course-title">
+                            <h3>${courseInfo.name}</h3>
+                            <p>${courseInfo.description}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="course-status ${statusClass}">
+                        حالة الدورة: ${statusText}
+                    </div>
+                    
+                    <div class="progress-section">
+                        <h4>التقدم: ${courseInfo.progress}%</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${courseInfo.progress}%"></div>
+                        </div>
+                        <div class="progress-text">أكملت ${Math.floor(courseInfo.videos.length * courseInfo.progress / 100)} من ${courseInfo.videos.length} فيديو</div>
+                    </div>
+                    
+                    <div class="course-links">
+                        ${courseInfo.videos.map((video, index) => `
+                            <a href="${video.url}" class="course-link ${video.featured ? 'featured' : ''} ${video.locked ? 'locked' : ''}">
+                                <i class="fas ${video.locked ? 'fa-lock' : 'fa-play-circle'}"></i>
+                                <h4>${video.title}</h4>
+                                <p>المدة: ${video.duration}</p>
+                                ${video.locked ? '<div class="lock-status">مقفل</div>' : ''}
+                            </a>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            displayCourses();
+            
+            // Add click handlers for video links
+            document.querySelectorAll('.course-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const videoTitle = this.querySelector('h4').textContent;
+                    const videoUrl = this.getAttribute('href');
+                    
+                    // Check if video is featured
+                    const isFeatured = this.classList.contains('featured');
+                    const isLocked = this.classList.contains('locked');
+                    
+                    if (isLocked) {
+                        // For locked videos, show a message
+                        const modal = document.createElement('div');
+                        modal.style.cssText = `
+                            position: fixed;
+                            top: 0;
+                            left: 0;
+                            width: 100%;
+                            height: 100%;
+                            background: rgba(0,0,0,0.8);
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            z-index: 10000;
+                            backdrop-filter: blur(5px);
+                        `;
+                        
+                        const modalContent = document.createElement('div');
+                        modalContent.style.cssText = `
+                            background: white;
+                            padding: 40px;
+                            border-radius: 20px;
+                            text-align: center;
+                            max-width: 500px;
+                            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+                        `;
+                        
+                        modalContent.innerHTML = `
+                            <h2 style="color: #ff6b6b; margin-bottom: 20px;">
+                                <i class="fas fa-lock"></i> فيديو مقفل
+                            </h2>
+                            <p style="color: #666; margin-bottom: 20px; line-height: 1.6;">
+                                هذا الفيديو غير متاح حالياً. 
+                                سيتم فتحه قريباً بعد إكمال الفيديوهات السابقة.
+                            </p>
+                            <div style="display: flex; gap: 15px; justify-content: center; margin-top: 30px;">
+                                <button onclick="this.closest('.modal').remove()" style="
+                                    background: linear-gradient(135deg, #8e44ad 0%, #c0392b 100%);
+                                    color: white;
+                                    border: none;
+                                    padding: 12px 30px;
+                                    border-radius: 25px;
+                                    font-size: 1rem;
+                                    font-weight: 600;
+                                    cursor: pointer;
+                                    transition: all 0.3s ease;
+                                ">فهمت</button>
+                            </div>
+                        `;
+                        
+                        modal.appendChild(modalContent);
+                        modal.appendChild(modal);
+                        document.body.appendChild(modal);
+                        
+                        // Close modal when clicking outside
+                        modal.addEventListener('click', function(e) {
+                            if (e.target === modal) {
+                                modal.remove();
+                            }
+                        });
+                        
+                    } else if (isFeatured) {
+                        // For featured videos, open in new tab
+                        window.open(videoUrl, '_blank');
+                        
+                    } else {
+                        // For regular videos, open in new tab
+                        window.open(videoUrl, '_blank');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
